@@ -1,5 +1,3 @@
-
-# Classes
 ## Application
 ### ``TerminalApplication``
 - Most basic application to insert on the terminal
