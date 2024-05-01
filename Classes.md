@@ -4,25 +4,25 @@
 - Basically a fancy window to appear in the terminal
 - Doesn't allow player interaction, they can only exit out of it
 
-### ``InteractiveTerminalApplication : TerminalApplication``
+### ``InteractiveTerminalApplication``
 - Basic application where the player can go through its listed options through their keybind configurations
 - Selected option will appear with a different font and background compared to non-selected options
 - The player can execute a prompt when pressing the respective keybind (enter by default) which executes the respective ``Action`` associated to that option
 
-### ``PageApplication : InteractiveTerminalApplication``
+### ``PageApplication``
 - Application that allows moving through different screens (labelled pages) with same list of options.
 - A page counter will appear at the bottom of the screen saying which screen they are currently located at.
 - The player can change between screens through the respective keybinds ('a' and 'd' keys respectively)
 
 ## Cursor
-### ``CursorElement : ITextElement``
+### ``CursorElement``
 - An entry in the screen in which the player can select to execute.
 - #### Attributes
   - ``Name``: Name of the option displayed in the screen
   - ``Description``: Text to appear below the option displayed in the screen
   - ``Action``: Code to be executed when the player decides to submit this option
 
-### ``CursorMenu : ITextElement``
+### ``CursorMenu``
 - Manager of ``CursorElement`` to know which one is selected or not.
 - #### Attributes
   - ``cursorCharacter``: What character to appear before the selected text
@@ -30,24 +30,24 @@
   - ``elements``: List of options displayed in the screen
 
 ## Page
-### ``PageElement : ITextElement``
+### ``PageElement``
 - An entry where the player can switch between its screens
 - #### Attributes
   - ``pageIndex``: Current selected screen to display to the player
   - ``elements``: List of screens the player can switch between
 
-### ``PageCursorElement : PageElement``
+### ``PageCursorElement``
 - An entry where the player can switch between its screens and they are interactable
 - #### Attributes
   - ``cursorMenus``: List of managers of ``CursorElement`` of the each screen
  
 ## Screen
-### ``BoxedScreen : IScreen``
+### ``BoxedScreen``
 - Typical screen that shows:
   - A title on top left of the terminal
   - Surrounds the relevant text in a box-like manner to make it seem it's an application being open
  
-### ``IScreen : ITextElement``
+### ``IScreen``
 - An interface to represent a screen
 
 ## Text
