@@ -7,3 +7,9 @@
 ## Custom Text Elements
 - Lategame Upgrades mod currently has one implementation of a custom text element:
    - Its [Upgrade Cursor element](https://github.com/Malcolm-Q/LC-LateGameUpgrades/blob/main/MoreShipUpgrades/Misc/UI/Cursor/UpgradeCursorElement.cs) used in its upgrade store application.
+
+## Registration
+```c#
+  InteractiveTerminalManager.RegisterApplication<UpgradeStoreApplication>(["lgu", "lategame store"]);
+  InteractiveTerminalManager.RegisterApplication<WeatherProbeApplication>("probe");
+```
