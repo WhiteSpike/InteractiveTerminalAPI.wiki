@@ -14,6 +14,10 @@
 - A page counter will appear at the bottom of the screen saying which screen they are currently located at.
 - The player can change between screens through the respective keybinds ('a' and 'd' keys respectively)
 
+### ``InteractiveCounterApplication``
+- Application where each entry has a counter which you can increment or decrement through respective keybinds ('a' and 'd' keys respectively)
+- Same functionalities as ``InteractiveTerminalApplication``
+
 ## Cursor
 ### ``CursorElement``
 - An entry in the screen in which the player can select to execute.
@@ -21,6 +25,11 @@
   - ``Name``: Name of the option displayed in the screen
   - ``Description``: Text to appear below the option displayed in the screen
   - ``Action``: Code to be executed when the player decides to submit this option
+  - ``Active``: Boolean function which tells the element wether it's active or not
+  - ``SelectInactive``: Boolean value which allows the element being selected even while inactive
+
+### ``CursorCounterElement``
+- Same functionalities as ``CursorElement`` but stores a counter.
 
 ### ``CursorMenu``
 - Manager of ``CursorElement`` to know which one is selected or not.
@@ -28,6 +37,9 @@
   - ``cursorCharacter``: What character to appear before the selected text
   - ``cursorIndex``: Current picked option displayed in the screen
   - ``elements``: List of options displayed in the screen
+
+### ``CursorCounterMenu``
+- Same functionalities as ``CursorMenu`` but manages ``CursorCounterElement``
 
 ## Page
 ### ``PageElement``
@@ -46,6 +58,12 @@
 - Typical screen that shows:
   - A title on top left of the terminal
   - Surrounds the relevant text in a box-like manner to make it seem it's an application being open
+
+### ``BoxedOutputScreen``
+- Same functionalities as ``BoxedScreen``
+- Shows on the bottom right an output configured by the developer when creating the screen
+- Stores ``Input`` which you select what will be the input that affects the output in the screen and
+then the ``Output`` which handles the logic of what to print based on the input you provided.
  
 ### ``IScreen``
 - An interface to represent a screen
