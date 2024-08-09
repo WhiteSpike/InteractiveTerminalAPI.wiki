@@ -123,3 +123,102 @@ And after booting up the plugin with this application class and registration of 
 ![image](https://github.com/user-attachments/assets/5ebc297a-28d4-4e86-a3cf-ea20bfd310e7)
 
 Hope this example helped understand better the basics of the applications provided to you to create your own. :)
+
+## Simple example with code snippets using ``PageApplication``
+Sometimes, our intended application may grow to have too many prompts shown to the user, leading to some difficulty reading the information in one screen.
+
+![image](https://github.com/user-attachments/assets/86cf83e7-ed1f-491f-8ea6-75433b9e9dbe)
+
+So we would like split these up through different screens where the user can just switch between to show the ideal amount of entries per each screen.
+This is where ``PageApplication`` is most ideal.
+
+The difference here is that ``PageApplication`` has a couple of helper functions which helps us construct our screens according to our needs (if we want x pages total, if we want y entries per page). We will just need to override them for the application to satisfy our needs.
+We will have to change a bit how we construct our cursor menus and screens as well as we will need to have an array with the desired prompts we want to show to the user.
+
+So let's get started by making our array!
+Since all entries show the same prompt, we will just make a string array for our example with the same on all entries.
+```c#
+string[] texts = new string[100]; // It doesn't have to be an array of string type, it can be any other type
+for(int i = 0; i < texts.Length; i++)
+{
+    texts[i] = "I absolutely am!";
+}
+```
+
+Now, let's start dividing these entries through our pages by calling ``PageApplication.GetPageEntries<T>(T[] entries)``.
+This will return a tuple which contains:
+- Our list of strings split between screens/pages;
+- List of cursor menus dedicated to each screen;
+- List of screens which are considered the pages;
+
+```c#
+(string[][], CursorMenu[], IScreen[]) entries = GetPageEntries(texts);
+string[][] pagesTexts = entries.Item1;
+CursorMenu[] cursorMenus = entries.Item2;
+IScreen[] screens = entries.Item3;
+```
+
+So now, we will iterate through our elements that were split between screens and start building their corresponding screen and cursor menu like we were building a simple screen.
+```c#
+for(int i = 0; i < pagesTexts.Length;i++)
+{
+    // This code is essentialy the same as the previous example, only difference being is that it manipulates a collection to construct our entries
+    CursorElement[] elements = new CursorElement[pagesTexts[i].Length];
+    for(int j = 0; j < elements.Length; j++)
+    {
+        if (pagesTexts[i][j] == null) continue; // It's normal to have null entries when we change our distribution
+        elements[j] = new CursorElement()
+        {
+            Name = pagesTexts[i][j],
+            Action = () => UnityEngine.Object.Destroy(InteractiveTerminalManager.Instance)
+        };
+    }
+    
+    cursorMenus[i] =  new CursorMenu()
+    {
+       cursorIndex = 0, // Whatever prompt we want the cursor to be selecting when the screen appears, since we only have one, it will use that one
+       elements = elements // The collection of cursor elements we wish to have in this menu
+    };
+    CursorMenu cursorMenu = cursorMenus[i];
+    screens[i] = new BoxedScreen()
+    {
+        Title = "Hello World!", // Title is the text that is displayed in the box on top of the screen
+        elements =
+                 [
+                      new TextElement()
+                      {
+                         Text = "Hope you're having such a lovely day!"
+                      },
+                      new TextElement() // This text element is here to give space between the text and the user prompt
+                      {
+                         Text = " "
+                      },
+                      cursorMenu
+                 ]
+   };
+}
+```
+
+After building our screens, we will just need to update our current variables for the application to show the screens correctly.
+```c#
+currentPage = initialPage; // initialPage was initialized by ``GetPageEntries`` call
+currentCursorMenu = initialPage.GetCurrentCursorMenu(); // To tell the application which cursor menu it should start using
+currentScreen = initialPage.GetCurrentScreen(); // To tell the application which screen to display
+```
+Now let's test our boy out..
+![image](https://github.com/user-attachments/assets/1471a292-65fc-4c6b-a39f-64f03a84e446)
+
+It's still too big! Maybe the default amount of entries and pages won't be enough to put all 100 entries into readable screens.
+Let's change that then!
+```c#
+        protected override int GetEntriesPerPage<T>(T[] entries)
+        {
+            // 12 entries per page sounds like a reasonable amount to not make our screen too big
+            return 12;
+        }
+```
+![image](https://github.com/user-attachments/assets/25879970-16fb-499a-996b-f25b34460885)
+
+![image](https://github.com/user-attachments/assets/222b64bf-8500-4ad9-9b57-3f57065fa938)
+
+Success! We have made our application be split between different pages and now the users will not have screens be too big in our application. :D
