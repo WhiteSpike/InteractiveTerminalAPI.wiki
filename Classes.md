@@ -13,6 +13,7 @@
 - Application that allows moving through different screens (labelled pages) with same list of options.
 - A page counter will appear at the bottom of the screen saying which screen they are currently located at.
 - The player can change between screens through the respective keybinds ('a' and 'd' keys respectively)
+  - Alternatively, if reached any boundary of the respective cursor menu, it will change to another screen whenever possible.
 
 ### ``InteractiveCounterApplication``
 - Application where each entry has a counter which you can increment or decrement through respective keybinds ('a' and 'd' keys respectively)
