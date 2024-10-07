@@ -19,6 +19,24 @@
 - Application where each entry has a counter which you can increment or decrement through respective keybinds ('a' and 'd' keys respectively)
 - Same functionalities as ``InteractiveTerminalApplication``
 
+## Hierarchy
+### ``TextHierarchyElement``
+- Element where it shows a tree-like structure to show some relationship with its leafs to the root on the top.
+### Attributes
+  - ``Title``: Top text element shown at the root of the tree-like structure.
+  - ``textElements`` : Elements shown below the root of the tree-like structure branching off.
+  - ``IntersectionCharacter``: Character shown splitting of to a branch in the middle of the tree-like structure.
+  - ``LastIntersectionCharacter``: Character shown splitting of to a branch at the end of the tree-like structure.
+  - ``SpacingCharacter``: Character shown to increase the branch's length horizontally.
+  - ``Spacing``: Amount of space (in characters) to be filled with ``SpacingCharacter`` before showing the text element of the branch.
+  - ``VerticalSpacingCharacter``: Character shown to increase the tree-like structure vertically between branches.
+  - ``VerticalSpacing``: Amount of space (in lines) to be filled with ``VerticalSpacingCharacter`` before splitting the tree to a branch.
+### ``BaseCursorHierarchyElement``
+- Element where it functions similarly to ``TextHierarchyElement`` but allows you select the root and its inner elements.
+### Attributes
+  - Same as ``TextHierarchyElement`` but ``textElements`` is replaced with a ``innerCursorMenu`` which is the cursorMenu you want to associate to the inner elements of the tree-like structure.
+  - ``Selected``: Boolean used to hide or show the inner elements to the screen. It gets toggled when the root element is executed and moves the cursor to the inner elements.
+
 ## Cursor
 ### ``CursorElement``
 - An entry in the screen in which the player can select to execute.
