@@ -1,7 +1,7 @@
 ## Application
 - Lategame Upgrades mod currently has two implementations of applications from this API:
-   - Its [upgrade store](https://github.com/Malcolm-Q/LC-LateGameUpgrades/blob/main/MoreShipUpgrades/Misc/UI/Application/UpgradeStoreApplication.cs)
-   - And its [Weather Probe feature](https://github.com/Malcolm-Q/LC-LateGameUpgrades/blob/main/MoreShipUpgrades/Misc/UI/Application/WeatherProbeApplication.cs)
+   - Its [upgrade store](https://github.com/Malcolm-Q/LC-LateGameUpgrades/blob/main/MoreShipUpgrades/UI/Application/UpgradeStoreApplication.cs)
+   - And its [Weather Probe feature](https://github.com/WhiteSpike/Weather-Probe/blob/main/WeatherProbe/Misc/UI/Application/WeatherProbeApplication.cs)
 - You can use these two as an example of creating your own application as it pretty much uses most of the API for the intended effect.
 
 ## Custom Text Elements
