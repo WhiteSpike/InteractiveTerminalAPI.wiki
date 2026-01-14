@@ -4,20 +4,28 @@
 - Basically a fancy window to appear in the terminal
 - Doesn't allow player interaction, they can only exit out of it
 
-## ``InteractiveTerminalApplication``
+## ``InteractiveTerminalApplication<T>``
 - Basic application where the player can go through its listed options through their keybind configurations
 - Selected option will appear with a different font and background compared to non-selected options
 - The player can execute a prompt when pressing the respective keybind (enter by default) which executes the respective ``Action`` associated to that option
+- T is the highest type of cursor element you wish to use for your application purposes (e.g ``CursorElement`` or ``CursorCounterElement``)
 
-## ``PageApplication``
+## ``PageApplication<T>``
 - Application that allows moving through different screens (labelled pages) with same list of options.
 - A page counter will appear at the bottom of the screen saying which screen they are currently located at.
 - The player can change between screens through the respective keybinds ('a' and 'd' keys respectively)
   - Alternatively, if reached any boundary of the respective cursor menu, it will change to another screen whenever possible.
+- T is the highest type of cursor element you wish to use for your application purposes (e.g ``CursorElement`` or ``CursorCounterElement``)
 
-## ``InteractiveCounterApplication``
+## ``InteractiveCounterApplication<T>``
 - Application where each entry has a counter which you can increment or decrement through respective keybinds ('a' and 'd' keys respectively)
 - Same functionalities as ``InteractiveTerminalApplication``
+- T is the highest type of cursor counter element you wish to use for your application purposes (e.g ``CursorCounterElement`` or ``CursorOutputElement``)
+
+## ``CounterPageApplication<T>``
+- Application where each entry has a counter that you can increment or decrement and scroll through pages.
+  - The control bindings on both pagination and manipulating counters are on separate key bindings.
+- T is the highest type of cursor counter element you wish to use for your application purposes (e.g ``CursorCounterElement`` or ``CursorOutputElement``)
 
 # Hierarchy
 ## ``TextHierarchyElement``
@@ -50,15 +58,13 @@
 ## ``CursorCounterElement``
 - Same functionalities as ``CursorElement`` but stores a counter.
 
-## ``CursorMenu``
+## ``CursorMenu<T>``
 - Manager of ``CursorElement`` to know which one is selected or not.
 - #### Attributes
   - ``cursorCharacter``: What character to appear before the selected text
   - ``cursorIndex``: Current picked option displayed in the screen
   - ``elements``: List of options displayed in the screen
-
-## ``CursorCounterMenu``
-- Same functionalities as ``CursorMenu`` but manages ``CursorCounterElement``
+- T is the highest type of cursor counter element you wish to use for your application purposes (e.g ``CursorCounterElement`` or ``CursorOutputElement``)
 
 # Page
 ## ``PageElement``
@@ -67,10 +73,11 @@
   - ``pageIndex``: Current selected screen to display to the player
   - ``elements``: List of screens the player can switch between
 
-## ``PageCursorElement``
+## ``PageCursorElement<T>``
 - An entry where the player can switch between its screens and they are interactable
 - ### Attributes
-  - ``cursorMenus``: List of managers of ``CursorElement`` of the each screen
+  - ``cursorMenus``: List of managers of ``CursorElement<T>`` of the each screen
+- T is the highest type of cursor counter element you wish to use for your application purposes (e.g ``CursorCounterElement`` or ``CursorOutputElement``)
  
 # Screen
 ## ``BoxedScreen``
@@ -78,11 +85,11 @@
   - A title on top left of the terminal
   - Surrounds the relevant text in a box-like manner to make it seem it's an application being open
 
-## ``BoxedOutputScreen``
+## ``BoxedOutputScreen<K,V>``
 - Same functionalities as ``BoxedScreen``
 - Shows on the bottom right an output configured by the developer when creating the screen
-- Stores ``Input`` which you select what will be the input that affects the output in the screen and
-then the ``Output`` which handles the logic of what to print based on the input you provided.
+- Stores ``Input`` which you select what will be the input that affects the output in the screen (whose type is specified in ``K``) and
+then the ``Output`` which handles the logic of what to print based on the input you provided (whose type is specified in ``V``).
  
 ## ``IScreen``
 - An interface to represent a screen
