@@ -41,7 +41,7 @@ elements[0] = new CursorElement()
                 Name = "I absolutely am!", // Text that will be highlighted when selected
                 Action = () => UnityEngine.Object.Destroy(InteractiveTerminalManager.Instance) // The action that happens when the user confirms the prompt
              };
-CursorMenu cursorMenu = new CursorMenu()
+CursorMenu<CursorElement> cursorMenu = new CursorMenu<CursorElement>()
              {
                 cursorIndex = 0, // Whatever prompt we want the cursor to be selecting when the screen appears, since we only have one, it will use that one
                 elements = elements // The collection of cursor elements we wish to have in this menu
@@ -70,10 +70,10 @@ IScreen screen = new BoxedScreen()
 ```
 
 There, now our screen is properly built! Now we need to use it in an application! 
-For the simplicity of this example, we shall use ``InteractiveTerminalApplication`` as the base class for our application
+For the simplicity of this example, we shall use ``InteractiveTerminalApplication`` as the base class for our application with utilizes ``CursorElement`` as its browsable entries.
 
 ```c#
-internal class ExampleApplication : InteractiveTerminalApplication
+internal class ExampleApplication : InteractiveTerminalApplication<CursorElement
 {
   // ...
 }
@@ -89,7 +89,7 @@ public override void Initialization()
         Name = "I absolutely am!", // Text that will be highlighted when selected
         Action = () => UnityEngine.Object.Destroy(InteractiveTerminalManager.Instance) // The action that happens when the user confirms the prompt
     };
-    CursorMenu cursorMenu = new CursorMenu()
+    CursorMenu<CursorElement> cursorMenu = new CursorMenu<CursorElement>()
     {
         cursorIndex = 0, // Whatever prompt we want the cursor to be selecting when the screen appears, since we only have one, it will use that one
         elements = elements // The collection of cursor elements we wish to have in this menu
@@ -145,16 +145,16 @@ for(int i = 0; i < texts.Length; i++)
 }
 ```
 
-Now, let's start dividing these entries through our pages by calling ``PageApplication.GetPageEntries<T>(T[] entries)``.
+Now, let's start dividing these entries through our pages by calling ``PageApplication.GetPageEntries<K>(K[] entries)``.
 This will return a tuple which contains:
 - Our list of strings split between screens/pages;
 - List of cursor menus dedicated to each screen;
 - List of screens which are considered the pages;
 
 ```c#
-(string[][], CursorMenu[], IScreen[]) entries = GetPageEntries(texts);
+(string[][], CursorMenu<CursorElement>[], IScreen[]) entries = GetPageEntries(texts);
 string[][] pagesTexts = entries.Item1;
-CursorMenu[] cursorMenus = entries.Item2;
+CursorMenu<CursorElement>[] cursorMenus = entries.Item2;
 IScreen[] screens = entries.Item3;
 ```
 
@@ -174,12 +174,12 @@ for(int i = 0; i < pagesTexts.Length;i++)
         };
     }
     
-    cursorMenus[i] =  new CursorMenu()
+    cursorMenus[i] =  new CursorMenu<CursorElement>()
     {
        cursorIndex = 0, // Whatever prompt we want the cursor to be selecting when the screen appears, since we only have one, it will use that one
        elements = elements // The collection of cursor elements we wish to have in this menu
     };
-    CursorMenu cursorMenu = cursorMenus[i];
+    CursorMenu<CursorElement> cursorMenu = cursorMenus[i];
     screens[i] = new BoxedScreen()
     {
         Title = "Hello World!", // Title is the text that is displayed in the box on top of the screen
@@ -211,7 +211,7 @@ Now let's test our boy out..
 It's still too big! Maybe the default amount of entries and pages won't be enough to put all 100 entries into readable screens.
 Let's change that then!
 ```c#
-        protected override int GetEntriesPerPage<T>(T[] entries)
+        protected override int GetEntriesPerPage<K>(K[] entries)
         {
             // 12 entries per page sounds like a reasonable amount to not make our screen too big
             return 12;
